@@ -1,0 +1,154 @@
+# ===========================================================================
+# CUSTOM COMMANDS CONFIGURATION
+# ===========================================================================
+# {guildName}, {guildId}, {userName}, {userId}, {userMention}, {channelName}, {channelId}, {channelMention}, {commandName}, {longTime}, {shortTime}, {memberCount}
+
+CommandsEnabled: true
+CommandsPrefix: "!"
+
+CustomCommands:
+  mongo:
+    type: "COMPONENTS_V2" # EMBED, TEXT, BOTH, COMPONENTS_V2
+
+    Embed:
+      Title: "📊 MongoDB Setup Guide"
+      Description:
+        - "To get started with MongoDB, follow the detailed guide provided below. This guide will assist you in setting up MongoDB efficiently and correctly."
+        - ""
+        - "Need further assistance? Don't hesitate to open a support ticket."
+      Footer:
+        Text: "Drako Development | MongoDB Setup"
+        Icon: "https://i.imgur.com/w5XxKpc.png"
+      Color: "#1769FF"
+      Thumbnail: ""
+
+    ComponentsV2:
+      Components:
+        - Type: "container"
+          AccentColor: "#00684A"
+          Components:
+            - Type: "text_display"
+              Content: "**MONGODB SETUP**\n\nTo get started with MongoDB, follow the detailed guide provided below. This guide will assist you in setting up MongoDB efficiently and correctly.\n\nNeed further assistance? Don't hesitate to open a support ticket."
+        - Type: "action_row"
+          Components:
+            - Type: "button"
+              Style: "Link"
+              Label: "Setup Guide"
+              URL: "https://docs.drakodevelopment.net/getting-started/mongodb-setup"
+
+    Roles:
+      Whitelist: ["ROLE_ID", "ROLE_ID"]
+    Options:
+      DeleteTriggerMessage: false
+      ReplyToUser: false
+    Buttons:
+      - Type: "LINK"
+        Name: "MongoDB Setup"
+        Emoji: "📑"
+        Link: "https://docs.drakodevelopment.net/getting-started/mongodb-setup"
+
+  docs:
+    type: "COMPONENTS_V2"
+
+    ComponentsV2:
+      Components:
+        - Type: "container"
+          AccentColor: "#5865F2"
+          Components:
+            - Type: "text_display"
+              Content: "**DRAKO DOCUMENTATION**\n\nFind guides, tutorials, and references for setting up and configuring your Drako Bot."
+            - Type: "separator"
+              Divider: true
+              Spacing: "small"
+            - Type: "text_display"
+              Content: "**Getting Started**"
+            - Type: "action_row"
+              Components:
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Wiki"
+                  URL: "https://docs.drakodevelopment.net/"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Dashboard"
+                  URL: "https://docs.drakodevelopment.net/getting-started/dashboard-setup"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Updating"
+                  URL: "https://docs.drakodevelopment.net/getting-started/first-time-setup/how-to-update"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "MongoDB"
+                  URL: "https://docs.drakodevelopment.net/getting-started/mongodb-setup"
+            - Type: "text_display"
+              Content: "**Core Features**"
+            - Type: "action_row"
+              Components:
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Tickets"
+                  URL: "https://docs.drakodevelopment.net/core-features/ticket-system"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Music"
+                  URL: "https://docs.drakodevelopment.net/core-features/music"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Commands"
+                  URL: "https://docs.drakodevelopment.net/core-features/custom-commands"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Suggestions"
+                  URL: "https://docs.drakodevelopment.net/core-features/suggestions"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Backup"
+                  URL: "https://docs.drakodevelopment.net/core-features/backup"
+            - Type: "text_display"
+              Content: "**Economy & Engagement**"
+            - Type: "action_row"
+              Components:
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Leveling"
+                  URL: "https://docs.drakodevelopment.net/economy-and-engagement/leveling"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Giveaways"
+                  URL: "https://docs.drakodevelopment.net/economy-and-engagement/giveaways"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Economy"
+                  URL: "https://docs.drakodevelopment.net/economy-and-engagement/economy"
+            - Type: "text_display"
+              Content: "**Moderation & Community**"
+            - Type: "action_row"
+              Components:
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Verification"
+                  URL: "https://docs.drakodevelopment.net/moderation-and-roles/verification"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Invite Roles"
+                  URL: "https://docs.drakodevelopment.net/moderation-and-roles/invite-roles"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Reaction Roles"
+                  URL: "https://docs.drakodevelopment.net/moderation-and-roles/reaction-roles"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Moderation"
+                  URL: "https://docs.drakodevelopment.net/moderation-and-roles/moderation"
+                - Type: "button"
+                  Style: "Link"
+                  Label: "Welcome"
+                  URL: "https://docs.drakodevelopment.net/community-interaction/welcome-and-leave"
+
+    Roles:
+      Whitelist: []
+    Options:
+      DeleteTriggerMessage: false
+      ReplyToUser: false
+
+# See https://docs.drakodevelopment.net/core-features/custom-commands for more examples

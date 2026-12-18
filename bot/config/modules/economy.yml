@@ -1,0 +1,982 @@
+# ===========================================================================
+# ECONOMY SYSTEM CONFIGURATION
+# ===========================================================================
+
+Economy:
+  defaultInterestRate: 0.00
+  interestInterval: ["10:00"]
+  administrator: ["ROLE_ID", "ROLE_ID"]
+  maxInterestEarning: 100000  # Optional: Set to 0 for no limit
+
+  Daily:
+    baseAmount: 5000
+    streakBonusPercent: 7.5
+    maxBonusPercent: 900
+
+  Beg:
+    cooldown: "10m"
+    min: 50
+    max: 200
+  Work:
+    cooldown: "10m"
+    min: 150
+    max: 500
+  Crime:
+    cooldown: "10m"
+    min: -300
+    max: 400
+  Blackjack:
+    cooldown: "0"
+    winMultiplier: 2.0
+  Roulette:
+    cooldown: "0"
+    winMultiplier:
+      red: 2
+      black: 2
+      green: 14
+  Coinflip:
+    cooldown: "0"
+  Slot:
+    cooldown: "0"
+    multiplier: 4
+  Roll:
+    cooldown: "0"
+  Rob:
+    cooldown: "2h" 
+    minBalanceToRob: 200
+    percent: "5%"
+    maxAmount: "5000"
+
+# ===========================================================================
+# PET SYSTEM CONFIGURATION
+# ===========================================================================
+Pets:
+  feedCost: 50
+  feedCooldown: "1h"
+  collectCooldown: "30m"
+  happinessDecayPerHour: 2
+  hungerDecayPerHour: 4
+  xpPerFeed: 15
+  maxLevel: 50
+  levelBonusPercent: 2
+
+  Types:
+    dog:
+      name: "Dog"
+      emoji: "🐕"
+      description: "A loyal companion that helps you earn more coins."
+      price: 5000
+      earningsBoost: 0.10
+      passiveIncome: 25
+      color: "#8B4513"
+    cat:
+      name: "Cat"
+      emoji: "🐱"
+      description: "A clever cat that finds extra coins for you."
+      price: 5000
+      earningsBoost: 0.08
+      passiveIncome: 30
+      color: "#FFA500"
+    dragon:
+      name: "Dragon"
+      emoji: "🐉"
+      description: "A mighty dragon with powerful earning abilities."
+      price: 50000
+      earningsBoost: 0.25
+      passiveIncome: 100
+      color: "#FF4500"
+    unicorn:
+      name: "Unicorn"
+      emoji: "🦄"
+      description: "A magical unicorn that brings prosperity."
+      price: 25000
+      earningsBoost: 0.15
+      passiveIncome: 60
+      color: "#FF69B4"
+    phoenix:
+      name: "Phoenix"
+      emoji: "🔥"
+      description: "A legendary bird reborn from flames."
+      price: 75000
+      earningsBoost: 0.30
+      passiveIncome: 150
+      color: "#FF6600"
+
+# ===========================================================================
+# STORE CONFIGURATION
+# ===========================================================================
+Store:
+  enabled: true
+
+  Items:
+    # PETS - rewardType: pet
+    dog:
+      name: "Dog"
+      description: "A loyal companion that boosts your earnings"
+      category: "pets"
+      price: 5000
+      rewardType: "pet"
+      rewardData:
+        petType: "Dog"
+        petMultiplier: 1.05
+        petPassiveIncome: 20
+      emoji: "🐶"
+      sortOrder: 1
+
+    cat:
+      name: "Cat"
+      description: "A mysterious friend with higher bonuses"
+      category: "pets"
+      price: 7500
+      rewardType: "pet"
+      rewardData:
+        petType: "Cat"
+        petMultiplier: 1.07
+        petPassiveIncome: 25
+      emoji: "🐱"
+      sortOrder: 2
+
+    dragon:
+      name: "Dragon"
+      description: "A legendary beast with massive bonuses"
+      category: "pets"
+      price: 50000
+      rewardType: "pet"
+      rewardData:
+        petType: "Dragon"
+        petMultiplier: 1.15
+        petPassiveIncome: 100
+      emoji: "🐉"
+      sortOrder: 3
+      featured: true
+
+    phoenix:
+      name: "Phoenix"
+      description: "A mythical bird of fire and rebirth"
+      category: "pets"
+      price: 75000
+      rewardType: "pet"
+      rewardData:
+        petType: "Phoenix"
+        petMultiplier: 1.20
+        petPassiveIncome: 150
+      emoji: "🔥"
+      sortOrder: 4
+      featured: true
+
+    # BOOSTERS - rewardType: booster
+    money_booster_1d:
+      name: "Money Booster (1 Day)"
+      description: "Boost your earnings by 50% for 24 hours"
+      category: "boosters"
+      price: 15000
+      rewardType: "booster"
+      rewardData:
+        boosterType: "Money"
+        boosterMultiplier: 1.5
+        boosterDuration: 86400000
+      emoji: "💰"
+      sortOrder: 1
+
+    money_booster_7d:
+      name: "Money Booster (7 Days)"
+      description: "Boost your earnings by 50% for 7 days"
+      category: "boosters"
+      price: 75000
+      rewardType: "booster"
+      rewardData:
+        boosterType: "Money"
+        boosterMultiplier: 1.5
+        boosterDuration: 604800000
+      emoji: "💎"
+      sortOrder: 2
+      featured: true
+
+    xp_booster_1d:
+      name: "XP Booster (1 Day)"
+      description: "Boost your XP gains by 50% for 24 hours"
+      category: "boosters"
+      price: 10000
+      rewardType: "booster"
+      rewardData:
+        boosterType: "XP"
+        boosterMultiplier: 1.5
+        boosterDuration: 86400000
+      emoji: "⭐"
+      sortOrder: 3
+
+
+    xp_booster_3d:
+      name: "XP Booster (3 Days)"
+      description: "Boost your XP gains by 50% for 3 days"
+      category: "boosters"
+      price: 25000
+      rewardType: "booster"
+      rewardData:
+        boosterType: "XP"
+        boosterMultiplier: 1.5
+        boosterDuration: 259200000
+      emoji: "🌟"
+      sortOrder: 4
+
+    xp_booster_7d:
+      name: "XP Booster (7 Days)"
+      description: "Boost your XP gains by 75% for 7 days"
+      category: "boosters"
+      price: 50000
+      rewardType: "booster"
+      rewardData:
+        boosterType: "XP"
+        boosterMultiplier: 1.75
+        boosterDuration: 604800000
+      emoji: "💫"
+      sortOrder: 5
+      featured: true
+    # TITLES - rewardType: title
+    rich_title:
+      name: "Rich Title"
+      description: "Show off your wealth with this exclusive title"
+      category: "titles"
+      price: 100000
+      maxPerUser: 1
+      rewardType: "title"
+      rewardData:
+        title: "💰 Rich"
+        roleId: ""
+      emoji: "🏷️"
+      sortOrder: 1
+
+    legend_title:
+      name: "Legend Title"
+      description: "A title for the truly legendary"
+      category: "titles"
+      price: 500000
+      maxPerUser: 1
+      rewardType: "title"
+      rewardData:
+        title: "🌟 Legend"
+        roleId: ""
+      emoji: "👑"
+      sortOrder: 2
+      featured: true
+
+    # ITEMS - rewardType: item
+    lucky_charm:
+      name: "Lucky Charm"
+      description: "Increases your luck in games slightly"
+      category: "items"
+      price: 2500
+      rewardType: "item"
+      rewardData:
+        itemType: "charm"
+        itemData:
+          luckBonus: 0.05
+      emoji: "🍀"
+      sortOrder: 1
+
+    rob_shield:
+      name: "Rob Shield"
+      description: "Protects you from being robbed for 12 hours. Attackers lose coins if they try."
+      category: "items"
+      price: 5000
+      rewardType: "item"
+      rewardData:
+        itemType: "shield"
+        itemData:
+          durationMs: 43200000
+      emoji: "🛡️"
+      sortOrder: 2
+
+    insurance_policy:
+      name: "Insurance Policy"
+      description: "Recover 30% of your net loss on your next losing game session"
+      category: "items"
+      price: 8000
+      rewardType: "item"
+      rewardData:
+        itemType: "insurance"
+        itemData:
+          recoveryPercent: 0.30
+      emoji: "📜"
+      sortOrder: 3
+
+    fishing_rod:
+      name: "Fishing Rod"
+      description: "Required to play /games fish. Catch fish and sell them for coins!"
+      category: "items"
+      price: 3500
+      maxPerUser: 1
+      rewardType: "item"
+      rewardData:
+        itemType: "tool"
+        itemData:
+          toolType: "fishing_rod"
+          cooldownMs: 1800000
+      emoji: "🎣"
+      sortOrder: 4
+
+    pickaxe:
+      name: "Pickaxe"
+      description: "Required to play /games mine. Mine for ore and sell it for coins!"
+      category: "items"
+      price: 4000
+      maxPerUser: 1
+      rewardType: "item"
+      rewardData:
+        itemType: "tool"
+        itemData:
+          toolType: "pickaxe"
+          cooldownMs: 1800000
+      emoji: "⛏️"
+      sortOrder: 5
+
+    bank_vault_upgrade:
+      name: "Bank Vault Upgrade"
+      description: "Permanently upgrades your bank to receive premium interest rates"
+      category: "items"
+      price: 50000
+      maxPerUser: 1
+      rewardType: "item"
+      rewardData:
+        itemType: "passive"
+        itemData:
+          effect: "premium_interest"
+          interestRate: 0.025
+      emoji: "🏦"
+      sortOrder: 6
+
+Prestige:
+  enabled: true
+  minBalance: 100000
+  bonusPerLevel: 0.05
+  maxLevel: 10
+  grantRoles: false
+
+  Requirements:
+    1: 100000
+    2: 250000
+    3: 500000
+    4: 1000000
+    5: 2500000
+    6: 5000000
+    7: 10000000
+    8: 25000000
+    9: 50000000
+    10: 100000000
+
+  Rewards:
+    1:
+      title: "Bronze"
+      emoji: "🥉"
+      color: "#CD7F32"
+      roleId: ""
+    2:
+      title: "Silver"
+      emoji: "🥈"
+      color: "#C0C0C0"
+      roleId: ""
+    3:
+      title: "Gold"
+      emoji: "🥇"
+      color: "#FFD700"
+      roleId: ""
+    4:
+      title: "Platinum"
+      emoji: "💎"
+      color: "#E5E4E2"
+      roleId: ""
+    5:
+      title: "Diamond"
+      emoji: "💠"
+      color: "#B9F2FF"
+      roleId: ""
+    6:
+      title: "Master"
+      emoji: "👑"
+      color: "#9400D3"
+      roleId: ""
+    7:
+      title: "Grandmaster"
+      emoji: "⚜️"
+      color: "#4B0082"
+      roleId: ""
+    8:
+      title: "Legend"
+      emoji: "🌟"
+      color: "#FFD700"
+      roleId: ""
+    9:
+      title: "Mythic"
+      emoji: "🔱"
+      color: "#FF4500"
+      roleId: ""
+    10:
+      title: "Immortal"
+      emoji: "✨"
+      color: "#00FFFF"
+      roleId: ""
+
+# ===========================================================================
+# HEIST SYSTEM CONFIGURATION
+# ===========================================================================
+Heist:
+  scoutCost: 500
+  scoutExpiry: "2h"
+  planExpiry: "1h"
+  executeCooldown: "4h"
+
+  Locations:
+    convenience_store:
+      name: "Convenience Store"
+      emoji: "🏪"
+      difficulty: 1
+      minReward: 500
+      maxReward: 2000
+      baseSuccess: 0.80
+    bank:
+      name: "Local Bank"
+      emoji: "🏦"
+      difficulty: 3
+      minReward: 5000
+      maxReward: 20000
+      baseSuccess: 0.50
+    mansion:
+      name: "Rich Mansion"
+      emoji: "🏰"
+      difficulty: 4
+      minReward: 10000
+      maxReward: 50000
+      baseSuccess: 0.35
+    casino:
+      name: "Casino Vault"
+      emoji: "🎰"
+      difficulty: 5
+      minReward: 25000
+      maxReward: 100000
+      baseSuccess: 0.20
+
+  Plans:
+    stealth:
+      name: "Stealth Approach"
+      emoji: "🥷"
+      description: "Sneak in undetected"
+      successBonus: 0.15
+      rewardMultiplier: 0.8
+    aggressive:
+      name: "Aggressive Entry"
+      emoji: "💥"
+      description: "Go in guns blazing"
+      successBonus: -0.10
+      rewardMultiplier: 1.3
+    distraction:
+      name: "Create Distraction"
+      emoji: "🎭"
+      description: "Divert attention first"
+      successBonus: 0.10
+      rewardMultiplier: 1.0
+    inside_job:
+      name: "Inside Job"
+      emoji: "🕵️"
+      description: "Use insider information"
+      successBonus: 0.25
+      rewardMultiplier: 0.9
+
+# ===========================================================================
+# TRIVIA GAME CONFIGURATION
+# ===========================================================================
+Trivia:
+  baseCooldown: "4h"
+  questionCount: 6
+  pointsPerCorrect: 10
+  bonusPerStreak: 2
+  cooldownReductionPerCorrect: 0.1
+  maxCooldownReduction: 0.7
+
+# ===========================================================================
+# COMPONENTSV2 TEMPLATES
+# ===========================================================================
+
+ComponentsV2:
+  Heist:
+    MainMenu:
+      Components:
+        - Type: "container"
+          AccentColor: "#1E1E2E"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "# 🏛️ HEIST HQ\n━━━━━━━━━━━━━━━━━━━━\n\n> Plan your perfect crime"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "{userAvatar}"
+            - Type: "text_display"
+              Content: "💰 **Balance:** {balance} coins\n🛡️ **Gear Bonus:** +{gearBonus}% success{statusText}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 🎯 Choose an action below"
+    ActiveTarget:
+      Content: "🎯 **Active Target:** {emoji} {name}\n> 💵 Potential: **{reward}** coins\n> 📦 Supplies: {supplyCost} {canAfford}\n> ⏰ Intel expires: {timeLeft}\n> 📋 Plan: {planText}"
+    LocationSelect:
+      Components:
+        - Type: "container"
+          AccentColor: "#F97316"
+          Components:
+            - Type: "text_display"
+              Content: "# 🗺️ SELECT TARGET\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🔍 **Scout Cost:** {scoutCost} coins\n💰 **Your Balance:** {balance} coins\n\n> Choose your target wisely"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# ⚠️ Higher tiers require supplies to execute"
+    TargetAcquired:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "# {emoji} TARGET ACQUIRED\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "**{name}**\n\n⭐ **Difficulty:** {stars}\n🎯 **Base Success:** {baseSuccess}%\n💰 **Potential Take:** {reward} coins\n📦 **Supplies:** {supplyCost}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 💸 Scout cost: -{scoutCostPaid} · 💰 Balance: {balance}"
+    ApproachSelect:
+      Components:
+        - Type: "container"
+          AccentColor: "#06B6D4"
+          Components:
+            - Type: "text_display"
+              Content: "# 🎭 SELECT APPROACH\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🎯 **Target:** {targetName}\n\n> Each approach has different risk/reward trade-offs"
+    PlanLocked:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "# {emoji} PLAN LOCKED\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "**{approachName}**\n\n🎯 **Target:** {targetEmoji} {targetName}\n\n📊 Base: {baseSuccess}% + Approach: {approachMod}% + Gear: +{gearBonus}%\n✅ **Success Chance: {finalSuccess}%**\n💰 **Estimated Take:** {estimatedReward} coins\n📦 **Supplies:** {supplyCost} {canAfford}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# {readyText}"
+    HeistPhase:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "# ⚡ PHASE {phase}/{total}\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "`{progressBar}` **{percent}%**\n\n{targetEmoji} **{targetName}** │ {approachEmoji} **{approachName}**"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "**{eventText}**"
+    PhaseSuccess:
+      Components:
+        - Type: "container"
+          AccentColor: "#10B981"
+          Components:
+            - Type: "text_display"
+              Content: "# ✅ PHASE {phase} COMPLETE\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🎯 **{choice}** - Success!\n\n> 📈 Bonus: +{bonus}% reward"
+    PhaseFail:
+      Components:
+        - Type: "container"
+          AccentColor: "#F59E0B"
+          Components:
+            - Type: "text_display"
+              Content: "# ⚠️ PHASE {phase} · COMPLICATION\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "😰 **{choice}** - Things got messy...\n\n> 📉 Success chance reduced"
+    HeistSuccess:
+      Components:
+        - Type: "container"
+          AccentColor: "#10B981"
+          Components:
+            - Type: "text_display"
+              Content: "# 💰 HEIST SUCCESSFUL\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "{targetEmoji} **{targetName}** has been hit!\n\n💵 **Base Take:** {baseReward} coins\n✨ **Multiplier:** {multiplier}x\n🏆 **Final Take:** {finalReward} coins"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 💰 Balance: {balance} coins"
+    HeistFail:
+      Components:
+        - Type: "container"
+          AccentColor: "#EF4444"
+          Components:
+            - Type: "text_display"
+              Content: "# 🚔 HEIST FAILED\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "❌ The **{targetName}** job went south...\n\n> 🏃 You barely escaped with nothing."
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 💰 Balance: {balance} coins"
+    Intel:
+      Components:
+        - Type: "container"
+          AccentColor: "#475569"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "# 📋 CLASSIFIED INTEL\n━━━━━━━━━━━━━━━━━━━━\n\n> Known Locations & Approaches\n\n🛡️ **Your Gear Bonus:** +{gearBonus}%"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "{userAvatar}"
+    History:
+      Components:
+        - Type: "container"
+          AccentColor: "#78716C"
+          Components:
+            - Type: "text_display"
+              Content: "# 📜 HEIST HISTORY\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "> Your Criminal Record\n\n✅ **Successful:** {successCount}\n❌ **Failed:** {failCount}\n💰 **Total Earnings:** {totalEarnings} coins"
+    GearShop:
+      Components:
+        - Type: "container"
+          AccentColor: "#EAB308"
+          Components:
+            - Type: "text_display"
+              Content: "# 🛒 GEAR SHOP\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "> Collect sets for bonus success!\n\n💰 **Balance:** {balance} coins\n🛡️ **Total Bonus:** +{gearBonus}% success{setsComplete}\n\n📦 **Set Progress:**\n{setDisplay}"
+    GearPurchased:
+      Components:
+        - Type: "container"
+          AccentColor: "#10B981"
+          Components:
+            - Type: "text_display"
+              Content: "# ✅ GEAR PURCHASED\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "{emoji} **{name}**\n> +{bonus}% success bonus gained!\n\n💰 **Balance:** {balance} coins\n🛡️ **Total Bonus:** +{totalBonus}% success"
+    InsufficientFunds:
+      Components:
+        - Type: "container"
+          AccentColor: "#EF4444"
+          Components:
+            - Type: "text_display"
+              Content: "# ❌ INSUFFICIENT FUNDS\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "💸 You need **{required}** coins\n👛 Your balance: **{balance}** coins"
+    Cooldown:
+      Components:
+        - Type: "container"
+          AccentColor: "#F59E0B"
+          Components:
+            - Type: "text_display"
+              Content: "# ⏳ HEIST · COOLDOWN\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🕐 Available <t:{nextUse}:R>\n⏱️ **Remaining:** {timeRemaining}"
+
+  Booster:
+    View:
+      Components:
+        - Type: "container"
+          AccentColor: "#10B981"
+          Components:
+            - Type: "text_display"
+              Content: "# 🚀 ACTIVE BOOSTERS\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "{boosterList}"
+    NoBoosters:
+      Components:
+        - Type: "container"
+          AccentColor: "#6366F1"
+          Components:
+            - Type: "text_display"
+              Content: "# 🚀 BOOSTERS\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "📭 You don't have any active boosters."
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 💡 Purchase boosters from `/store browse`"
+
+  Trivia:
+    Question:
+      Components:
+        - Type: "container"
+          AccentColor: "#8B5CF6"
+          Components:
+            - Type: "text_display"
+              Content: "# 🧠 TRIVIA · Q{current}/{total}\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "**{question}**"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "`{progressBar}` {progressText}\n\n✅ **Correct:** {correct} · 🏆 **Points:** {points}"
+            - Type: "text_display"
+              Content: "-# 📚 Category: {category}"
+    Cooldown:
+      Components:
+        - Type: "container"
+          AccentColor: "#F59E0B"
+          Components:
+            - Type: "text_display"
+              Content: "# ⏳ TRIVIA · COOLDOWN\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🕐 You've already played recently.\n\n📅 **Next game:** <t:{nextGame}:F>\n⏱️ **Remaining:** {timeRemaining}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 💡 Cooldown is dynamic based on performance"
+    Results:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "# 🏆 TRIVIA · RESULTS\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "**{resultMessage}**\n\n📊 **Score:** {correct}/{total} correct\n🏆 **Points Earned:** {points}\n⏰ **Next Game:** {cooldownText}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 🎮 Thanks for playing!"
+    Roll:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "# 🎲 ROLL · {resultText}\n━━━━━━━━━━━━━━━━━━━━"
+            - Type: "text_display"
+              Content: "🎲 You rolled **{roll}**!\n\n🎯 **Your Bet:** {betType}\n**{outcomeLabel}:** {netGain} coins\n💰 **Balance:** {balance} coins"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# 🎮 Total Games: {totalGames} · 📊 Win Rate: {winRate}%"
+
+# ===========================================================================
+# COMPONENTSV2 MESSAGE TEMPLATES
+# ===========================================================================
+Messages:
+  Daily:
+    Claimed:
+      Components:
+        - Type: "container"
+          AccentColor: "#22c55e"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "## Daily Reward\n+**{amount}** coins added to your balance"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "{userAvatar}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "**Streak** {streak} · **Bonus** +{bonusPercent}%\n{progressBar}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# {footer}{extraContent}"
+    Cooldown:
+      Components:
+        - Type: "container"
+          AccentColor: "#eab308"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "## Already Claimed\nCome back <t:{nextUse}:R>"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "{userAvatar}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "**Streak** {streak} · **Bonus** +{bonusPercent}%\n{progressBar}"
+            - Type: "separator"
+            - Type: "text_display"
+              Content: "-# {footer}"
+    StreakReset:
+      Content: "> Your streak was reset"
+    Milestone:
+      Content: "> {streak} day streak!"
+
+  Beg:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#a855f7"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+
+  Work:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#3b82f6"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+
+  Crime:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#22c55e"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+    Fail:
+      Components:
+        - Type: "container"
+          AccentColor: "#ef4444"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+
+  Rob:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#22c55e"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+    Fail:
+      Components:
+        - Type: "container"
+          AccentColor: "#ef4444"
+          Components:
+            - Type: "text_display"
+              Content: "{message}"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+
+  Deposit:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#6366f1"
+          Components:
+            - Type: "text_display"
+              Content: "## Deposit\n\nDeposited **{amount}** coins"
+            - Type: "text_display"
+              Content: "Bank: {bankBalance}  ·  Wallet: {balance}"
+
+  Withdraw:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#6366f1"
+          Components:
+            - Type: "text_display"
+              Content: "## Withdraw\n\nWithdrew **{amount}** coins"
+            - Type: "text_display"
+              Content: "-# Wallet: {balance}"
+
+  Transfer:
+    Success:
+      Components:
+        - Type: "container"
+          AccentColor: "#06b6d4"
+          Components:
+            - Type: "text_display"
+              Content: "## Transfer\n\nSent **{amount}** coins to {target}"
+            - Type: "text_display"
+              Content: "-# Remaining: {balance}"
+
+  Cooldown:
+    Beg:
+      Components:
+        - Type: "container"
+          AccentColor: "#78716c"
+          Components:
+            - Type: "text_display"
+              Content: "## Beg\n\nAvailable <t:{nextUse}:R>"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+    Work:
+      Components:
+        - Type: "container"
+          AccentColor: "#78716c"
+          Components:
+            - Type: "text_display"
+              Content: "## Work\n\nAvailable <t:{nextUse}:R>"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+    Crime:
+      Components:
+        - Type: "container"
+          AccentColor: "#78716c"
+          Components:
+            - Type: "text_display"
+              Content: "## Crime\n\nAvailable <t:{nextUse}:R>"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+    Rob:
+      Components:
+        - Type: "container"
+          AccentColor: "#78716c"
+          Components:
+            - Type: "text_display"
+              Content: "## Rob\n\nAvailable <t:{nextUse}:R>"
+            - Type: "text_display"
+              Content: "-# Balance: {balance}"
+
+  Error:
+    NoMoney:
+      Components:
+        - Type: "container"
+          AccentColor: "#ef4444"
+          Components:
+            - Type: "text_display"
+              Content: "## Insufficient Funds\n\nYou don't have enough coins for this action."
+
+  Games:
+    Blackjack:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "-# Dealer · {dealerValue}\n{dealerHand}\n\n-# You · {playerValue}\n{playerHand}{result}"
+            - Type: "text_display"
+              Content: "-# Bet: {bet}  ·  Balance: {balance}"
+    Slot:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "{reels}\n\n**{resultText}**"
+            - Type: "text_display"
+              Content: "{outcomeLabel}: {netGain}  ·  Balance: {balance}"
+            - Type: "text_display"
+              Content: "-# Streak: {streak} · Best: {bestStreak}{bonusText}"
+    Coinflip:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "The coin landed on **{result}**"
+            - Type: "text_display"
+              Content: "Guess: {guess}  ·  {outcomeLabel}: {netGain}\nBalance: {balance}"
+            - Type: "text_display"
+              Content: "-# Streak: {streak} · Best: {bestStreak} · Win Rate: {winRate}%"
+    Roulette:
+      Components:
+        - Type: "container"
+          AccentColor: "{color}"
+          Components:
+            - Type: "text_display"
+              Content: "The ball landed on **{resultNum} {resultColor}**"
+            - Type: "text_display"
+              Content: "Bet: {betType}  ·  {outcomeLabel}: {netGain}\nBalance: {balance}"
+            - Type: "text_display"
+              Content: "-# Win Rate: {winRate}% · Biggest: {biggestWin}"

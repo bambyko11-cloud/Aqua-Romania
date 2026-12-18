@@ -1,0 +1,103 @@
+# ===========================================================================
+# SUGGESTION SYSTEM CONFIGURATION
+# ===========================================================================
+
+SuggestionSettings:
+  Enabled: false
+  ChannelID: ["CHANNEL_ID"] # Supports multiple channel IDs for different guilds. The bot will use the first valid channel for the current guild.
+  ChannelSuggestionID: ["CHANNEL_ID"] # Supports multiple channel IDs for different guilds. Leave empty to use ChannelID.
+  AllowedRoles: ["ROLE_ID", "ROLE_ID"] # Supports multiple role IDs for different guilds
+  SuggestionAcceptDenyRoles: ["ROLE_ID", "ROLE_ID"] # Supports multiple role IDs for different guilds
+  threadName: "{user}-suggestion" # Placeholders: {user}, Leave blank to disable
+  UseQuestionModal: true # Set to true to enable the question modal for suggestions
+  blockBlacklistWords: true # Should suggestions be filtered by the Blacklist Word System?
+  sendDM: true
+  AllowChannelSuggestions: true # Enable/disable creating suggestions by typing in channel
+  DeleteOriginalMessage: false # Whether to delete the original message when creating suggestion
+  DeleteFailureMessages: true # Whether to delete error messages after 5 seconds
+  FailureMessageTimeout: 5000 # How long to wait before deleting error messages (in milliseconds)
+
+  AdditionalModalInputs: # Limited to 4 extra inputs.
+    # Available placeholders for StringSelect: {modal_[ID]}, {modal_[ID]_formatted}, {modal_[ID]_label}, {modal_[ID]_emoji}
+    
+    1: # Product selection dropdown
+      Type: "StringSelect"
+      ID: "product" # Available as: {modal_product}, {modal_product_formatted}, {modal_product_label}, {modal_product_emoji}
+      Label: "Product Selection"
+      Description: "Which product is this suggestion for?"
+      Placeholder: "Choose a product..."
+      Required: true
+      Options:
+        - Label: "Drako Bot"
+          Value: "drako_bot"
+          Description: "Multi-purpose Discord bot"
+          Emoji: "🤖"
+        - Label: "Drako Tickets"
+          Value: "drako_tickets"
+          Description: "Advanced ticket management system"
+          Emoji: "🎫"
+        - Label: "Discord Platform"
+          Value: "discord"
+          Description: "General Discord platform suggestions"
+          Emoji: "💬"
+        - Label: "Other"
+          Value: "other"
+          Description: "Other products or services"
+          Emoji: "📦"
+
+SuggestionUpvote:
+  ButtonName: "{upvotecount} ({upvotePercent}%)"
+  ButtonEmoji: "👍"
+  ButtonColor: Success # Primary, Secondary, Success, Danger
+  upvoteEmoji: "👍"
+
+SuggestionDownvote:
+  ButtonName: "{downvotecount} ({downvotePercent}%)"
+  ButtonEmoji: "👎"
+  ButtonColor: Danger # Primary, Secondary, Success, Danger
+  downvoteEmoji: "👎"
+
+# Placeholders: {user}, {upvotecount}, {upvoteemoji}, {downvoteemoji}, {downvotecount}, {Suggestion}, {SuggestionID}, {ShortTime} ShortTime is HH:MM:SS. {LongTime} LongTime is May 5th 2024
+SuggestionEmbed:
+  Components:
+    - Type: container
+      AccentColor: '#1769FF'
+      Spoiler: false
+      Components:
+        - Type: section
+          Text:
+            Content: '**{user}''s Suggestion**\n\n**Suggestion**\n```{suggestion}```\n* **Information**\n> **Product:** {modal_product_formatted}\n\n{upvoteemoji} **{upvotecount}** upvotes · {downvoteemoji} **{downvotecount}** downvotes\n\n-# Suggestion ID: {SuggestionID} | {LongTime}'
+          Accessory:
+            Type: thumbnail
+            Media:
+              Url: '{userIcon}'
+              
+SuggestionAcceptEmbed: 
+  AcceptChannelID: [""] # Supports multiple channel IDs for different guilds. Leave blank for none.
+  Components:
+    - Type: container
+      AccentColor: '#4BB543'
+      Spoiler: false
+      Components:
+        - Type: section
+          Text:
+            Content: '**Accepted {user}''s Suggestion**\n\n**Suggestion**\n```{suggestion}```\n**Reason**\n```{reason}```\n**Product:** {modal_product_formatted}\n\n{upvoteemoji} **{upvotecount}** upvotes · {downvoteemoji} **{downvotecount}** downvotes\n\n-# Suggestion ID: {SuggestionID} | {LongTime}'
+          Accessory:
+            Type: thumbnail
+            Media:
+              Url: '{userIcon}'
+
+SuggestionDenyEmbed: 
+  DenyChannelID: [""] # Supports multiple channel IDs for different guilds. Leave blank for none.
+  Components:
+    - Type: container
+      AccentColor: '#a82e2e'
+      Spoiler: false
+      Components:
+        - Type: section
+          Text:
+            Content: '**Denied {user}''s Suggestion**\n\n**Suggestion**\n```{suggestion}```\n**Reason**\n```{reason}```\n**Product:** {modal_product_formatted}\n\n{upvoteemoji} **{upvotecount}** upvotes · {downvoteemoji} **{downvotecount}** downvotes\n\n-# Suggestion ID: {SuggestionID} | {LongTime}'
+          Accessory:
+            Type: thumbnail
+            Media:
+              Url: '{userIcon}'

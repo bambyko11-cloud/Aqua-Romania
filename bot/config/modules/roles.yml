@@ -1,0 +1,159 @@
+# ===========================================================================
+# ROLES SYSTEM CONFIGURATION
+# All role/channel IDs support arrays for multi-guild setups.
+# ===========================================================================
+
+# ===========================================================================
+# INVITE ROLES
+# ===========================================================================
+InviteRoles:
+  Enabled: false
+  Stack: true # If false, previous tier roles will be removed when reaching a new tier
+
+  Tiers:
+    1:
+      Roles: ["ROLE_ID", "ROLE_ID"] # Supports multiple role IDs for different guilds
+      Amount: 1 # Amount of invites to get the role
+    2:
+      Roles: ["ROLE_ID", "ROLE_ID"] # Supports multiple role IDs for different guilds
+      Amount: 10 # Amount of invites to get the role
+
+# ===========================================================================
+# REACTION ROLES CONFIGURATION 
+# ===========================================================================
+ReactionRoles:
+  Enabled: true
+
+  # ---------------------------------------------------------------------------
+  # ADVANCED EXAMPLE - Shows category limits, conditions, and auto-grant roles
+  # ---------------------------------------------------------------------------
+  # 
+  # PANEL-LEVEL OPTIONS:
+  #   MaxSelections    - Limits how many roles a member can pick from this panel
+  #                      (e.g., 1 for color roles, 3 for favorite games)
+  #   RequiredRoles    - Member must have ALL of these roles to use the panel
+  #                      (e.g., require "Verified" role before selecting colors)
+  #
+  # PER-ROLE OPTIONS:
+  #   GrantRoles       - Automatically gives these roles when the role is selected
+  #                      (e.g., give "Has Color" separator role when picking any color)
+  #   Conditions:
+  #     RequiredRoles  - Must have ALL of these to select this specific role
+  #     ExcludedRoles  - Cannot select if member has ANY of these roles
+  #     ForbiddenRoles - Can only select if member has NONE of these roles
+  #
+  # ---------------------------------------------------------------------------
+  AdvancedExample:
+    type: "BUTTON"
+    ChannelID: ["CHANNEL_ID"]
+
+    MaxSelections: 1 # Only allow 1 color role from this panel
+    RequiredRoles: ["ROLE_ID"] # Must have this role to use the panel
+
+    UseComponentsV2: true
+
+    ComponentsV2:
+      Components:
+        - Type: "container"
+          AccentColor: "#FF5555"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "**COLOR ROLES**\n\nChoose your name color! You can only pick **one** color.\n\n```🔴  Red       ·  Fiery and bold\n🔵  Blue      ·  Cool and calm\n🟢  Green     ·  Fresh and natural```\n\n-# Select a button below  ·  Drako Bot"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "https://i.imgur.com/w5XxKpc.png"
+
+    Reactions:
+      - Name: "Red"
+        Emoji: "🔴"
+        Style: "Danger"
+        Description: "Red color"
+        RoleID: ["ROLE_ID"]
+        RemoveRoles: ["OTHER_COLOR_ROLE_ID"] # Remove other colors when selecting this
+        GrantRoles: ["HAS_COLOR_ROLE_ID"] # Auto-grant a "Has Color" category separator
+        Conditions:
+          RequiredRoles: ["MEMBER_ROLE_ID"] # Must have "Member" to select Red
+          ExcludedRoles: ["COLOR_BANNED_ROLE_ID"] # Cannot select if banned from colors
+          ForbiddenRoles: ["STAFF_ROLE_ID"] # Staff cannot pick Red (example restriction)
+      - Name: "Blue"
+        Emoji: "🔵"
+        Style: "Primary"
+        Description: "Blue color"
+        RoleID: ["ROLE_ID"]
+        RemoveRoles: ["OTHER_COLOR_ROLE_ID"]
+        GrantRoles: ["HAS_COLOR_ROLE_ID"]
+        Conditions:
+          RequiredRoles: ["MEMBER_ROLE_ID"] # Only members can select
+      - Name: "Green"
+        Emoji: "🟢"
+        Style: "Success"
+        Description: "Green color (VIP only)"
+        RoleID: ["ROLE_ID"]
+        RemoveRoles: ["OTHER_COLOR_ROLE_ID"]
+        GrantRoles: ["HAS_COLOR_ROLE_ID"]
+        Conditions:
+          RequiredRoles: ["MEMBER_ROLE_ID", "VIP_ROLE_ID"] # Must have both Member AND VIP
+
+  # ---------------------------------------------------------------------------
+  # SIMPLE EXAMPLE - Basic reaction roles (no conditions or limits)
+  # ---------------------------------------------------------------------------
+  SimpleExample:
+    type: "REACT" # BUTTON, REACT, SELECT
+    resetReacts: false  # Should it remove the users reaction
+    ChannelID: ["CHANNEL_ID"] # Supports multiple channel IDs for different guilds
+
+    UseComponentsV2: true
+
+    Embed:
+      Title: "**  Choose Your Roles!**"
+      Description:
+        - " "
+        - ">   **DMs Open** » People are allowed to DM you"
+        - ">   **DMs Closed** » You dont want people to DM you"
+        - ">   **Ask To DM** » People need to request to DM you"
+        - " "
+        - "*(( React with the corresponding emoji to get your roles! ))*"
+      Footer:
+        Text: "Drako Bot | Reaction Role System"
+        Icon: "https://i.imgur.com/w5XxKpc.png"
+      Author:
+        Text: "Reaction Panel"
+        Icon: "https://i.imgur.com/w5XxKpc.png"
+      Color: "#1769FF"
+      Image: ""
+      Thumbnail: "https://i.imgur.com/w5XxKpc.png"
+
+    ComponentsV2:
+      Components:
+        - Type: "container"
+          AccentColor: "#5865F2"
+          Components:
+            - Type: "section"
+              Text:
+                Content: "**ROLE SELECTION**\n\nSelect your preferences below to customize your server experience.\n\n**Available Roles**\n```📢  DMs Open      ·  People can message you\n❌  DMs Closed    ·  Block incoming DMs\n👀  Ask To DM     ·  Require permission first```\n\n-# React to toggle  ·  Drako Bot"
+              Accessory:
+                Type: "thumbnail"
+                Media:
+                  URL: "https://i.imgur.com/w5XxKpc.png"
+
+    Reactions:
+      - Name: "DMs Open"
+        Emoji: "📢"
+        Style: "Success"
+        Description: "DMs are open"
+        RoleID: ["1236762270592405616"] # Supports multiple role IDs for different guilds
+        RemoveRoles: []
+      - Name: "DMs Closed"
+        Emoji: "❌"
+        Style: "Danger"
+        Description: "DMs are closed"
+        RoleID: ["ROLE_ID"] # Supports multiple role IDs for different guilds
+        RemoveRoles: []
+      - Name: "Ask to DM"
+        Emoji: "👀"
+        Style: "Secondary"
+        Description: "Ask to DM"
+        RoleID: ["ROLE_ID"] # Supports multiple role IDs for different guilds
+        RemoveRoles: []
