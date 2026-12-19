@@ -22,8 +22,7 @@ Custom Discord.js v14 bot. This folder is independent from the existing Drako bo
 1. Copy .env.example to .env and fill in DISCORD_TOKEN and CLIENT_ID.
 2. Optional: set GUILD_ID for instant command registration in one server while testing.
 3. Run `npm install`.
-4. Run `npm run deploy` once to register slash commands.
-5. Run `npm start`.
+4. Run `npm start`. Slash commands register automatically when the bot starts.
 
 ## Discord Developer Portal
 Enable **Server Members Intent** under Bot > Privileged Gateway Intents.
