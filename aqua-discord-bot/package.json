@@ -5,8 +5,7 @@
   "description": "Custom Discord management bot for Aqua Romania",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "deploy": "node deploy-commands.js"
+    "start": "node index.js"
   },
   "engines": {
     "node": ">=20.0.0"
