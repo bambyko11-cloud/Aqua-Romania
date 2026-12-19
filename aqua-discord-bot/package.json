@@ -1,0 +1,19 @@
+{
+  "name": "aqua-romania-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom Discord management bot for Aqua Romania",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "discord-html-transcripts": "^3.2.0",
+    "dotenv": "^16.4.7"
+  }
+}
